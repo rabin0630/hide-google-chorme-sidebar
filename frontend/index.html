@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Screw Ordering System</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #f0f2f5; color: #333; }
+        .nav { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
+        .nav-btn { padding: 10px 20px; border: none; background: #ddd; border-radius: 5px; cursor: pointer; font-size: 14px; }
+        .nav-btn.active { background: #007aff; color: white; }
+        .page { display: none; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .page.active { display: block; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .add-row { display: flex; gap: 10px; align-items: flex-end; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: left; }
+        th { background: #fafafa; }
+        .tampered { background-color: #ffebee; color: #c62828; font-weight: bold; }
+        .btn-send { background: #34c759; color: white; border: none; padding: 15px; width: 100%; font-size: 16px; border-radius: 8px; cursor: pointer; margin-top: 20px; }
+        .btn-send:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <button id="btn-order" class="nav-btn active" onclick="showPage('order')">発注入力</button>
+        <button id="btn-history" class="nav-btn" onclick="showPage('history')">送信履歴</button>
+    </div>
+
+    <div id="page-order" class="page active">
+        <div class="input-group">
+            <label>発注者名</label>
+            <input type="text" id="user-name" value="rabin">
+        </div>
+
+        <div class="add-row">
+            <div style="flex: 3;">
+                <label>ネジ名</label>
+                <input type="text" id="item-name" placeholder="例：M3×10 ナベ小ねじ">
+            </div>
+            <div style="flex: 1;">
+                <label>数量</label>
+                <input type="number" id="item-qty" value="100">
+            </div>
+            <button class="nav-btn" style="background:#007aff; color:white;" onclick="addItem()">追加</button>
+        </div>
+
+        <table id="order-table">
+            <thead><tr><th>ネジ名</th><th>数量</th></tr></thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="input-group" style="margin-top:20px;">
+            <label>CC担当者選択 (Cmd+クリックで複数)</label>
+            <select id="cc-list" multiple size="3">
+                <option value="担当A">担当A</option>
+                <option value="担当B">担当B</option>
+                <option value="マネージャー">マネージャー</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>備考</label>
+            <textarea id="memo" rows="3"></textarea>
+        </div>
+
+        <button class="btn-send" onclick="submitOrder()">Outlookで発注メールを作成</button>
+    </div>
+
+    <div id="page-history" class="page">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <h3>送信履歴</h3>
+            <button class="nav-btn" onclick="loadHistory()">更新</button>
+        </div>
+        <table id="history-table">
+            <thead><tr><th>日時</th><th>ネジ名</th><th>数量</th><th>状態</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.getElementById('btn-' + pageId).classList.add('active');
+            if(pageId === 'history') loadHistory();
+        }
+
+        async function addItem() {
+            const item = document.getElementById('item-name').value;
+            const qty = document.getElementById('item-qty').value;
+            const res = await pywebview.api.add_item(item, qty);
+            if(res.status === 'success') {
+                const tbody = document.querySelector('#order-table tbody');
+                tbody.innerHTML = res.items.map(i => `<tr><td>${i.name}</td><td>${i.qty}</td></tr>`).join('');
+                document.getElementById('item-name').value = '';
+            }
+        }
+
+        async function submitOrder() {
+            const name = document.getElementById('user-name').value;
+            const memo = document.getElementById('memo').value;
+            const cc = Array.from(document.getElementById('cc-list').selectedOptions).map(o => o.value);
+            
+            const res = await pywebview.api.send_order(name, cc, memo);
+            if(res.status === 'success') {
+                alert('Outlookを起動しました。');
+                document.querySelector('#order-table tbody').innerHTML = '';
+                document.getElementById('memo').value = '';
+            } else {
+                alert('エラー: ' + res.message);
+            }
+        }
+
+        async function loadHistory() {
+            const data = await pywebview.api.get_history();
+            const tbody = document.querySelector('#history-table tbody');
+            tbody.innerHTML = data.reverse().map(h => `
+                <tr class="${h.tampered ? 'tampered' : ''}">
+                    <td>${h.date}</td>
+                    <td>${h.item}</td>
+                    <td>${h.qty}</td>
+                    <td>${h.tampered ? '⚠️ 改ざん' : '正常'}</td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
