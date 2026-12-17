@@ -1,19 +1,20 @@
-# Google AI アイコン非表示（Chrome 拡張機能）
+# Chrome AI Remover
 
-Google 検索ページ（google.com / google.co.jp）に出る次のものを隠します。
+A Chrome extension that hides these AI features on Google Search
+(google.com and google.co.jp):
 
-- 「AI モード」のボタンやタブ
-- 「AI による概要（AI Overview）」のブロック
+- The AI Mode button and tab
+- The AI Overview block above the results
 
-## 入れ方
+## Install
 
-1. このフォルダ（`hide-google-ai`）を自分の PC に置く
-2. Chrome のアドレスバーに `chrome://extensions` と入力して開く
-3. 右上の「デベロッパー モード」をオンにする
-4. 「パッケージ化されていない拡張機能を読み込む」を押し、このフォルダを選ぶ
-5. Google 検索ページを開き直す
+1. Put this folder (`hide-google-ai`) on your computer.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on "Developer mode" in the top right corner.
+4. Click "Load unpacked" and select this folder.
+5. Reload the Google Search page.
 
-## できないこと
+## Limitations
 
-Chrome のアドレスバー（URL を入力する欄）そのものに出る AI のアイコンは、
-ブラウザ本体の画面なので拡張機能からは消せません。
+This extension cannot remove the AI icon in Chrome's address bar.
+The address bar is part of the browser itself, and extensions cannot change it.
