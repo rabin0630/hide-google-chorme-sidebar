@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Chrome AI Remover",
   "version": "1.0.0",
-  "description": "Hides the AI Mode button and AI Overviews on Google Search.",
+  "description": "Hides the left sidebar on Google Search.",
   "content_scripts": [
     {
       "matches": [

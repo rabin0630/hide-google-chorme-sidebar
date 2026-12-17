@@ -1,10 +1,8 @@
 # Chrome AI Remover
 
-A Chrome extension that hides these AI features on Google Search
-(google.com and google.co.jp):
-
-- The AI Mode button and tab
-- The AI Overview block above the results
+A Chrome extension that hides the left sidebar on Google Search
+(google.com and google.co.jp). The sidebar has the "Open sidebar",
+"New thread" and "Settings" buttons.
 
 ## Install
 
