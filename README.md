@@ -8,10 +8,10 @@ A Chrome extension that hides these AI features on Google Search
 
 ## Install
 
-1. Put this folder (`hide-google-ai`) on your computer.
+1. Download this repository as a ZIP (Code > Download ZIP) and unzip it.
 2. Open `chrome://extensions` in Chrome.
 3. Turn on "Developer mode" in the top right corner.
-4. Click "Load unpacked" and select this folder.
+4. Click "Load unpacked" and select the unzipped folder.
 5. Reload the Google Search page.
 
 ## Limitations
