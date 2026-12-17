@@ -18,11 +18,19 @@
     }
   };
 
+  // Join the selectors once here, not on every page change
+  const AI_MODE_SELECTOR = SELECTORS.join(',');
+  // A tab list entry that holds an AI Mode link or button
+  const ITEM_CONTAINER = '[role="listitem"], li';
+
+  const hideAiModeButtons = () => {
+    for (const el of document.querySelectorAll(AI_MODE_SELECTOR)) {
+      hide(el.closest(ITEM_CONTAINER) ?? el);
+    }
+  };
+
   const run = () => {
-    document.querySelectorAll(SELECTORS.join(',')).forEach((el) => {
-      // Hide the whole item, including its tab list entry
-      hide(el.closest('[role="listitem"], li') || el);
-    });
+    hideAiModeButtons();
 
     document.querySelectorAll('h1, h2, div[role="heading"], span').forEach((el) => {
       if (OVERVIEW_TITLES.includes(el.textContent.trim())) {
