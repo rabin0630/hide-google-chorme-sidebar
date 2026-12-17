@@ -1,0 +1,13 @@
+{
+  "name": "chrome-ai-remover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hides the AI Mode button and AI Overviews on Google Search.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
