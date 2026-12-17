@@ -1,7 +1,7 @@
-// Chrome AI Remover: hides AI features on Google Search pages
+// Chrome AI Remover: Google 検索のページから AI の表示を隠す
 (() => {
-  // Links to AI Mode (their URL has udm=50) and buttons labeled as AI Mode
-  // (Japanese and English labels)
+  // AI モードへのリンク（URL に udm=50 が付く）と、AI モードと書かれたボタン
+  // （日本語と英語のラベル）
   const SELECTORS = [
     'a[href*="udm=50"]',
     '[aria-label*="AI モード"]',
@@ -9,18 +9,24 @@
     '[aria-label*="AI mode"]',
   ];
 
-  // Headings of the AI Overview block (Japanese and English pages)
+  // 「AI による概要」ブロックの見出し（日本語と英語のページ）
   const OVERVIEW_TITLES = ['AI による概要', 'AI Overview'];
 
+  /**
+   * 要素に `display: none !important` を付けて非表示にする。
+   * `run` はページが変わるたびに呼ばれるので、すでに非表示の要素には
+   * 同じスタイルを付け直さないようにしている。
+   * @param {?HTMLElement} el 非表示にする要素。null のときは何もしない。
+   */
   const hide = (el) => {
     if (el && el.style.display !== 'none') {
       el.style.setProperty('display', 'none', 'important');
     }
   };
 
-  // Join the selectors once here, not on every page change
+  // ページが変わるたびではなく、ここで一度だけセレクタをつなげておく
   const AI_MODE_SELECTOR = SELECTORS.join(',');
-  // A tab list entry that holds an AI Mode link or button
+  // AI モードのリンクやボタンが入っている、タブ一覧の項目
   const ITEM_CONTAINER = '[role="listitem"], li';
 
   const hideAiModeButtons = () => {
@@ -34,13 +40,13 @@
 
     document.querySelectorAll('h1, h2, div[role="heading"], span').forEach((el) => {
       if (OVERVIEW_TITLES.includes(el.textContent.trim())) {
-        // Hide the whole result block that holds the heading
+        // 見出しを含む検索結果のブロックごと隠す
         hide(el.closest('#rso > div, [data-hveid], div[jsname]') || el);
       }
     });
   };
 
-  // Google keeps changing the page after load, so run again on every change
+  // Google は読み込みのあともページを書き換え続けるので、変わるたびにもう一度実行する
   const observer = new MutationObserver(run);
   const start = () => {
     run();
