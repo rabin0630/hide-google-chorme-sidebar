@@ -31,6 +31,11 @@
   // 見出しを含む検索結果のブロック
   const RESULT_BLOCK: string = '#rso > div, [data-hveid], div[jsname]';
 
+  /**
+   * ページ内の AI モードのリンクとボタンをすべて非表示にする。
+   * タブ一覧の項目に入っている場合は、項目ごと隠して空いた枠が残らないようにする。
+   * 項目に入っていない場合は、リンクやボタンだけを隠す。
+   */
   const hideAiModeButtons = (): void => {
     for (const el of document.querySelectorAll<HTMLElement>(AI_MODE_SELECTOR)) {
       hide(el.closest<HTMLElement>(ITEM_CONTAINER) ?? el);
