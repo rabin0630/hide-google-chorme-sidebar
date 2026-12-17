@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Google AI アイコン非表示",
+  "version": "1.0.0",
+  "description": "Google 検索ページの AI モードのボタンや AI による概要を隠します。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.google.co.jp/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
